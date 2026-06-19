@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..900;1,14..32,300..900&family=Montserrat:wght@600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --forest-500: #2E7D32;  /* verde principal oficial */
+    --forest-400: #4CAF50;  /* verde secundário oficial */
+    --forest-600: #256427;
+    --dark-950:   #121212;  /* preto oficial */
+    --steel-700:  #424242;  /* cinza escuro oficial */
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply text-steel-700 bg-white font-sans;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-heading;
+  }
+
+  ::selection {
+    background: rgba(46, 125, 50, 0.2);
+    color: #0B5E2E;
+  }
+
+  * {
+    @apply border-steel-200;
+  }
+}
+
+@layer components {
+  /* ── Botões ─────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-semibold rounded-lg
+           transition-all duration-200 focus:outline-none
+           focus-visible:ring-2 focus-visible:ring-offset-2 select-none;
+  }
+  .btn-primary {
+    @apply btn bg-forest-600 hover:bg-forest-500 text-white
+           focus-visible:ring-forest-600 shadow-sm hover:shadow-glow-green;
+  }
+  .btn-secondary {
+    @apply btn bg-white/10 hover:bg-white/20 text-white
+           border border-white/20 hover:border-forest-400/60 backdrop-blur-sm;
+  }
+  .btn-outline {
+    @apply btn bg-transparent border-2 border-forest-600 text-forest-600
+           hover:bg-forest-600 hover:text-white;
+  }
+  .btn-ghost {
+    @apply btn text-steel-500 hover:text-forest-600 hover:bg-forest-50;
+  }
+  .btn-sm  { @apply px-4 py-2 text-sm; }
+  .btn-md  { @apply px-6 py-3 text-sm; }
+  .btn-lg  { @apply px-8 py-4 text-base; }
+  .btn-xl  { @apply px-10 py-4 text-lg; }
+
+  /* ── Eyebrow / label de seção ───────────── */
+  .eyebrow {
+    @apply inline-flex items-center gap-2
+           text-forest-600 font-semibold text-xs tracking-[0.15em] uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply block w-4 h-px bg-forest-600;
+  }
+
+  /* ── Cards ──────────────────────────────── */
+  .card {
+    @apply bg-white rounded-2xl border border-steel-100 p-6
+           shadow-card hover:shadow-card-hover transition-all duration-300;
+  }
+  .card-dark {
+    @apply bg-steel-800/60 backdrop-blur-sm rounded-2xl
+           border border-white/5 p-6
+           hover:bg-steel-800/80 transition-all duration-300;
+  }
+
+  /* ── Badge numérico ─────────────────────── */
+  .num-badge {
+    @apply font-mono text-xs font-bold
+           text-forest-500 bg-forest-600/10 border border-forest-600/20
+           rounded px-2 py-0.5;
+  }
+
+  /* ── Espaçamento de seções ──────────────── */
+  .section    { @apply py-24 md:py-32; }
+  .section-sm { @apply py-16 md:py-20; }
+
+  /* ── Container ──────────────────────────── */
+  .container-xl {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+@layer utilities {
+  /* Gradiente de texto verde */
+  .text-gradient {
+    @apply bg-gradient-to-r from-forest-400 to-forest-500
+           bg-clip-text text-transparent;
+  }
+  .text-gradient-light {
+    @apply bg-gradient-to-r from-forest-300 to-forest-400
+           bg-clip-text text-transparent;
+  }
+
+  /* Backgrounds de textura */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .bg-dots {
+    background-image: radial-gradient(
+      circle, rgba(255,255,255,0.06) 1px, transparent 1px
+    );
+    background-size: 24px 24px;
+  }
+
+  /* Scrollbar oculta */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+}
